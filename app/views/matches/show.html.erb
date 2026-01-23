@@ -1,0 +1,25 @@
+<div class="page-container">
+  <h1 class="page-title">Match Details</h1>
+
+  <div class="card">
+    <p><strong>Match ID:</strong> <%= @match.id %></p>
+
+    <p>
+      <strong>Players:</strong>
+      <%= @match.players.map(&:name).join(" vs ") %>
+    </p>
+
+
+    <p>
+      <strong>Result:</strong>
+        Winner: <%= @match.winner&.name %>
+    </p>
+
+    <p>
+      <strong>Scheduled At:</strong>
+      <%= @match.scheduled_at&.strftime("%d %b %Y, %I:%M %p") %>
+    </p>
+
+    <%= link_to "Back to Matches", matches_path, class: "link-back" %>
+  </div>
+</div>

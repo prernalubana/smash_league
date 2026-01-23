@@ -1,0 +1,43 @@
+<div class="page-container">
+  <h1 class="page-title">Matches</h1>
+
+  <%= link_to "Schedule Match", new_match_path, class: "link-primary" %>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Match ID</th>
+        <th>Players</th>
+        <th>Winner</th>
+        <th>Scheduled At</th>
+        <th class="table-actions">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @matches.each do |match| %>
+        <tr>
+          <td><%= match.id %></td>
+
+          <td> <%= match.players.map(&:name).join(" vs ") %> </td>
+
+          <td> <%= match.winner&.name || '-' %> </td>
+
+          <td> <%= match.scheduled_at&.strftime("%d %b %Y") %> </td>
+
+          <td class="table-actions">
+            <%= link_to "View", match_path(match), class: "link-primary" %> |
+            <%= link_to "Update", edit_match_path(match), class: "link-primary" %> |
+            <%= link_to "Delete", match_path(match), data: {turbo_method: :delete,  turbo_confirm: "Are you sure?"}, class: "link-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @matches.empty? %>
+    <p style="margin-top:20px; color:#6b7280;">
+      No matches scheduled yet.
+    </p>
+  <% end %>
+</div>

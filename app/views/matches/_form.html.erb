@@ -1,0 +1,56 @@
+<div class="card">
+    <% old_match = @match.persisted? %>
+    <h1 class="page-title">
+      <%= old_match ? 'Update Match' : 'Schedule Match'%>
+  </h1>
+
+  <%= form_with model: @match, local: true do |form| %>
+
+    <% if @match.errors.any? %>
+      <div class="form-errors">
+        <ul>
+          <% @match.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% selected_player_ids = @match.players.pluck(:id) %>
+    <div class="form-group">
+      <%= label_tag "match[player_ids][]", "Player One" %>
+      <%= select_tag "match[player_ids][]",
+            options_from_collection_for_select(Player.all, :id, :name, selected_player_ids[0]),
+            prompt: "Select Player One", required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= label_tag "match[player_ids][]", "Player Two" %>
+      <%= select_tag "match[player_ids][]",
+            options_from_collection_for_select(Player.all, :id, :name, selected_player_ids[1]),
+            prompt: "Select Player Two", required: true %>
+    </div>
+
+    <% if old_match %>
+      <div class="form-group">
+      <%= label_tag "match[winner_id]", "Winner" %>
+      <%= select_tag "match[winner_id]",
+            options_from_collection_for_select(@match.players, :id, :name),
+            prompt: "Select Winner" %>
+      </div>
+    <% end %>
+
+    <!-- Scheduled At -->
+    <div class="form-group">
+      <%= form.label :scheduled_at %>
+      <%= form.datetime_local_field :scheduled_at, required: true %>
+    </div>
+
+    <div class="form-actions">
+      <%submit_text = old_match ? 'Save Match' : 'Schedule Match'%>
+      <%= form.submit submit_text, class: "btn-primary" %>
+    </div>
+  <% end %>
+
+  <%= link_to "Back to Matches", matches_path, class: "link-back" %>
+</div>
